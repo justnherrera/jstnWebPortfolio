@@ -1,561 +1,457 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
-  <meta property="og:title" content="JSTN Web Portfolio."/>
-  <meta property="og:image" content="images/thumbnail.jpg"/>
-  <meta property="og:description" content="This Web Portfolio is a static website."/>
-  <meta property="og:url" content="https://justnherrera.github.io/jstnWebPortfolio/"/>
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="627" />
-  <meta property="og:type" content="website"/>
-  
-  <link rel="shortcut icon" type="image/png" href="images/fav.png">
-  <title>JSTN Web Portfolio</title>
-  <!-- === CSS files === -->
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/skins/color-1.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
-  <!-- style switcher -->
-  <link rel="stylesheet" href="css/skins/color-1.css" class="alternate-style" title="color-1" disabled>
-  <link rel="stylesheet" href="css/skins/color-2.css" class="alternate-style" title="color-2" disabled>
-  <link rel="stylesheet" href="css/skins/color-3.css" class="alternate-style" title="color-3" disabled>
-  <link rel="stylesheet" href="css/skins/color-4.css" class="alternate-style" title="color-4" disabled>
-  <link rel="stylesheet" href="css/skins/color-5.css" class="alternate-style" title="color-5" disabled>
-  <link rel="stylesheet" href="css/style-switcher.css">
-  <!-- =============== -->
-</head>
-
-
-
-<body>
-
-  <!-- === Main Container === -->
-  <div class="main-container">
-
-    <!-- aside start -->
-    <div class="aside">
-      <div class="logo">
-        <a href="#home"><img src="images/fav.png" alt="logo"></a>
-      </div>
-      <div class="nav-toggle">
-        <span></span>
-      </div>
-      <ul class="nav">
-        <li><a href="#home" class="active"><i class="fa fa-home"></i>Home</a></li>
-        <li><a href="#about"><i class="fa fa-user"></i>About</a></li>
-        <li><a href="#service"><i class="fa fa-list"></i>Services</a></li>
-        <li><a href="#project"><i class="fa fa-briefcase"></i>Projects</a></li>
-        <li><a href="#contact"><i class="fa fa-comments"></i>Contact</a></li>
-      </ul>
-    </div>
-    <!-- aside end -->
-  </div>
-  <!-- ====================== -->
-
-
-  <!-- === Main Content start === -->
-  <div class="main-content">
-
-    <!-- === Home start=== -->
-    <section class="home active section" id="home">
-    <div class="container">
-      <div class="row">
-        <div class="home-info padd-15">
-          <h3 class="hello">Greetings, I am <div><span class="name">Justine Herrera</span></div></h3>
-          <h3 class="my-proffession">I am a <span class="typing"></span></h3>
-          <p>I am currently taking BSCPE course in college. While I am studying, I decided to be a working student and experienced working in various company, sites and people. My expertise include web designing, web developing, graphic designing, team leading, customer service provider, video and photo editing and many more...</p>
-        </div>
-        <div class="home-img padd-15">
-          <img src="images/hero3.jpg" alt="jstn closeup pic">
-        </div>
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#07121d" />
+    <meta
+      name="description"
+      content="Justine Herrera — Computer Engineering student building hardware, software, web, and data-driven solutions."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Justine Herrera | Engineering × Creative Development"
+    />
+    <meta
+      property="og:description"
+      content="Hardware meets software. Explore interactive projects, skills, and real prototypes."
+    />
+    <meta property="og:image" content="images/projects/aquacare-render.webp" />
+    <title>Justine Herrera | Web Portfolio</title>
+    <link rel="icon" href="images/brand/fav.png" type="image/png" />
+    <noscript
+      ><style>
+        .preloader {
+          display: none !important;
+        }
+        .reveal {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+      </style></noscript
+    >
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/data.js" defer></script>
+    <script src="js/main.js" defer></script>
+  </head>
+  <body>
+    <div class="preloader" id="preloader" aria-label="Loading portfolio">
+      <button class="skip-intro" id="skipIntro">Skip intro ↗</button>
+      <div class="boot-scene">
+        <img src="images/brand/fav.png" alt="" class="boot-logo" /><span
+          class="boot-ripple"
+        ></span
+        ><span class="boot-ripple second"></span
+        ><span class="mono boot-label"
+          >BOOTING PORTFOLIO<span class="blink">_</span></span
+        >
+        <div class="boot-track"><span id="bootFill"></span></div>
+        <span class="mono boot-percent" id="bootPercent">00%</span>
       </div>
     </div>
-    </section>
-    <!-- === Home end=== -->
-
-    <!-- === About start=== -->
-    <section class="about section" id="about">
-      <div class="container">
-        <div class="row">
-          <div class="section-title padd-15">
-            <h2>About Me</h2>
+    <div class="scroll-progress" id="scrollProgress"></div>
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+    <header class="site-header" id="siteHeader">
+      <nav class="nav shell" aria-label="Primary navigation">
+        <a class="brand" href="#home" aria-label="Justine Herrera home"
+          ><img src="images/brand/fav.png" alt="" /><span
+            >JSTN<span class="accent">.</span></span
+          ></a
+        >
+        <div class="nav-links" id="navLinks">
+          <a href="#home" class="nav-link active">Home</a
+          ><a href="#projects" class="nav-link">Projects</a
+          ><a href="#about" class="nav-link">About</a
+          ><a href="#skills" class="nav-link">Skills</a
+          ><a href="#experience" class="nav-link">Experience</a
+          ><a href="#education" class="nav-link">Education</a
+          ><a href="#contact" class="nav-link">Contact</a>
+        </div>
+        <div class="nav-tools">
+          <div class="nav-social" id="navSocial"></div>
+          <a class="nav-cta" href="#projects">Explore work <span>↗</span></a
+          ><button
+            class="menu-toggle icon-button"
+            id="menuToggle"
+            aria-expanded="false"
+            aria-controls="mobileMenu"
+            aria-label="Open menu"
+          >
+            <span></span><span></span>
+          </button>
+        </div>
+      </nav>
+    </header>
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+      <nav class="mobile-menu-links" aria-label="Mobile navigation">
+        <a href="#home">Home</a><a href="#projects">Projects</a
+        ><a href="#about">About</a><a href="#skills">Skills</a
+        ><a href="#experience">Experience</a><a href="#education">Education</a
+        ><a href="#contact">Contact</a>
+      </nav>
+    </div>
+    <main>
+      <section id="home" class="hero section-dark">
+        <div class="hero-grid" aria-hidden="true"></div>
+        <div class="hero-circuit" aria-hidden="true"></div>
+        <div class="hero-scan" aria-hidden="true"></div>
+        <canvas id="heroCanvas" aria-hidden="true"></canvas>
+        <div class="ambient ambient-a"></div>
+        <div class="ambient ambient-b"></div>
+        <div class="hero-lines" aria-hidden="true">
+          <svg viewBox="0 0 1440 540" preserveAspectRatio="none">
+            <g id="heroPaths"></g>
+          </svg>
+        </div>
+        <div class="shell hero-inner">
+          <div class="hero-copy">
+            <p class="kicker reveal">
+              <span class="live-dot"></span
+              ><span id="heroEyebrow">ENGINEERING × CREATIVE DEVELOPMENT</span>
+            </p>
+            <h1 class="hero-heading">
+              <span class="word-mask"
+                ><span class="hero-word" id="heroName1">JUSTINE</span></span
+              ><span class="word-mask"
+                ><span class="hero-word outline" id="heroName2"
+                  >HERRERA<span class="accent">.</span></span
+                ></span
+              >
+            </h1>
+            <div class="hero-role mono">
+              <span class="code-sign">&gt;</span>
+              <span id="typedRole">Computer Engineering Student</span
+              ><span class="blink">▍</span>
+            </div>
+            <p class="hero-description" id="heroTagline"></p>
+            <div class="hero-actions">
+              <a href="#projects" class="button button-primary magnetic"
+                >Explore my work <span>↗</span></a
+              ><a href="#about" class="button button-ghost magnetic"
+                >Get to know me <span>↗</span></a
+              >
+            </div>
+            <div class="hero-stats" id="heroStats"></div>
+          </div>
+          <div class="hero-art" id="heroArt">
+            <div class="hero-art-frame">
+              <img
+                src="images/personal/portrait-office.webp"
+                alt="Justine Herrera wearing formal office attire"
+                class="hero-photo"
+              />
+              <div class="photo-grad"></div>
+              <div class="photo-caption mono">
+                <span class="live-dot"></span> OPEN TO BUILDING WHAT'S NEXT
+              </div>
+            </div>
+            <div class="code-card glass">
+              <div class="code-top">
+                <i></i><i></i><i></i><span>justine.js</span>
+              </div>
+              <pre id="heroCode" aria-label="Code introduction"></pre>
+            </div>
+            <div class="floating-chip" aria-hidden="true">
+              <svg viewBox="0 0 100 100" fill="none">
+                <rect
+                  x="22"
+                  y="22"
+                  width="56"
+                  height="56"
+                  rx="9"
+                  stroke="currentColor"
+                  stroke-width="2"
+                />
+                <rect
+                  x="34"
+                  y="34"
+                  width="32"
+                  height="32"
+                  rx="5"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                />
+                <path
+                  d="M30 7v15M50 7v15M70 7v15M30 78v15M50 78v15M70 78v15M7 30h15M7 50h15M7 70h15M78 30h15M78 50h15M78 70h15"
+                  stroke="currentColor"
+                  stroke-width="2"
+                />
+              </svg>
+            </div>
           </div>
         </div>
-        <div class="row">
-          <div class="about-content padd-15">
-            <div class="row">
-              <div class="about-text padd-15">
-                <h3>I am Justine Herrera, a <span>Future Computer Engineer</span></h3>
-                <p>I am  currrently studying Bachelor of Science in Computer Engineering in TIP Manila, where i gather more knowledge and improve my skills that can help me for my future carreer. I have developed and acquired skills during my past experiences and past jobs which are, but not limited to graphic designing, team leading, ethernet and pc installation, customer service provider and video and photo editing.</p>
-              </div>
-            </div>
-            <div class="row">
-              <div class="personal-info padd-15">
-                <div class="row">
-                  <div class="info-item padd-15">
-                    <p>Date of Birth : <span>January, 26, 2001</span></p>
-                  </div>
-                  <div class="info-item padd-15">
-                    <p>Citizenship : <span>Filipino</span></p>
-                  </div>
-                  <div class="info-item padd-15">
-                    <p>Gender : <span>Male</span></p>
-                  </div>
-                  <div class="info-item padd-15">
-                    <p>Height : <span>5'5"ft/inc (167cm)</span></p>
-                  </div>
-                  <div class="info-item padd-15">
-                    <p>Weight : <span>123.46lbs (56kg)</span></p>
-                  </div>
-                  <div class="info-item padd-15">
-                    <p>Language : <span>English, Tagalog</span></p>
-                  </div>
-                </div>
-                <div class="row">
-                  <div class="buttons padd-15">
-                    <a href="https://drive.google.com/file/d/1emBURS8jk5bsjiSRF8Dt_Q64QS_gr9LA/view?usp=sharing" target="_blank" class="btn">Preview CV</a>
-                    <a href="#contact" data-section-index="1" class="btn contact-me">Contact Me</a>
-                  </div>
-                </div>
-              </div>
-              <div class="skills padd-15">
-                <div class="row">
-                  <div class="skill-item padd-15">
-                    <h5>Photo & Video Editing</h5>
-                    <div class="progress">
-                      <div class="progress-in" style="width: 93%;"></div>
-                      <div class="skill-percent">93%</div>
-                    </div>
-                  </div>
-                  <div class="skill-item padd-15">
-                    <h5>Graphic Design</h5>
-                    <div class="progress">
-                      <div class="progress-in" style="width: 89%;"></div>
-                      <div class="skill-percent">89%</div>
-                    </div>
-                  </div>
-                  <div class="skill-item padd-15">
-                    <h5>Web Development</h5>
-                    <div class="progress">
-                      <div class="progress-in" style="width: 80%;"></div>
-                      <div class="skill-percent">80%</div>
-                    </div>
-                  </div>
-                  <div class="skill-item padd-15">
-                    <h5>Web Design</h5>
-                    <div class="progress">
-                      <div class="progress-in" style="width: 80%;"></div>
-                      <div class="skill-percent">80%</div>
-                    </div>
-                  </div>
-                  <div class="skill-item padd-15">
-                    <h5>LAN Installation</h5>
-                    <div class="progress">
-                      <div class="progress-in" style="width: 95%;"></div>
-                      <div class="skill-percent">95%</div>
-                    </div>
-                  </div>
-                  <div class="skill-item padd-15">
-                    <h5>Service Team Lead</h5>
-                    <div class="progress">
-                      <div class="progress-in" style="width: 90%;"></div>
-                      <div class="skill-percent">90%</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="row">
-              <div class="educ padd-15">
-                <h3 class="title">Educational Attainment</h3>
-                <div class="row">
-                  <div class="timeline-box padd-15">
-                    <div class="timeline shadow-dark">
-                      <!-- college-->
-                      <div class="timeline-item">
-                        <div class="circle-dot">
-                          <h3 class="timeline-title">Bachelor of Science in Computer Engineering</h3>
-                          <h4 class="timeline-date">
-                            <i class="fa fa-graduation-cap"></i> Tertiary (College Undergrad)</h4>
-                          <h4 class="timeline-date">
-                            <i class="fa fa-university"></i> Technological Institute of the Philippines (Manila)</h4>
-                          <h4 class="timeline-date">
-                            <i class="fa fa-calendar"></i> 2021 - present</h4>
-                          <p class="timeline-text">I am still studying in this school located in Quiapo, Manila via online. I took BSCPE and i look forward to graduate without thinking of transferring to other school.</p>
-                          <br>
-                          <hr>
-                        </div>
-                      </div>
-                      <!-- shs-->
-                      <div class="timeline-item">
-                        <div class="circle-dot">
-                          <h3 class="timeline-title">Tech-Voc Track: Information and Communications Technology</h3>
-                          <h4 class="timeline-date">
-                            <i class="fa fa-graduation-cap"></i> Upper Secondary (SHS)</h4>
-                          <h4 class="timeline-date">
-                            <i class="fa fa-university"></i> Access Computer and Technical Colleges (Camarin)</h4>
-                          <h4 class="timeline-date">
-                            <i class="fa fa-calendar"></i> 2017 - 2019</h4>
-                          <p class="timeline-text">I graduated as an honor student in this school located in Camarin, Caloocan City.</p>
-                          <br>
-                          <hr>
-                        </div>
-                      </div>
-                      <!-- jhs-->
-                      <div class="timeline-item">
-                        <div class="circle-dot">
-                          <h4 class="timeline-date">
-                            <i class="fa fa-graduation-cap"></i> Secondary (JHS)</h4>
-                          <h4 class="timeline-date">
-                            <i class="fa fa-university"></i> Marcial O. Rañola Memorial School</h4>
-                          <h4 class="timeline-date">
-                            <i class="fa fa-calendar"></i> 2013 - 2017</h4>
-                          <p class="timeline-text">I graduated as an honor student in this school located in Guinobatan, Albay.</p>
-                          <br>
-                          <hr>
-                        </div>
-                      </div>
-                      <!-- elementary-->
-                      <div class="timeline-item">
-                        <div class="circle-dot">
-                          <h4 class="timeline-date">
-                            <i class="fa fa-graduation-cap"></i> Primary (Elementary)</h4>
-                          <h4 class="timeline-date">
-                            <i class="fa fa-university"></i> Camalig North Central School</h4>
-                          <h4 class="timeline-date">
-                            <i class="fa fa-calendar"></i> 2007 -  2013</h4>
-                          <p class="timeline-text">I graduated as an honor student in this school located in Camalig, Albay.</p>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="exp padd-15">
-                <h3 class="title">Work Experiences</h3>
-                <div class="row">
-                  <div class="timeline-box padd-15">
-                    <div class="timeline shadow-dark">
-                      <!-- diamond ktv -->
-                      <div class="timeline-item">
-                        <div class="circle-dot">
-                          <h3 class="timeline-title">Team Leader, Supervisor</h3>
-                          <h4 class="timeline-date">
-                            <i class="fa fa-university"></i> Diamond Entertainment KTV (Fontana Leisure Parks, Clark, Pampanga)</h4>
-                          <h4 class="timeline-date">
-                            <i class="fa fa-calendar"></i> January 3, 2021 - April 10, 2022</h4>
-                          <p class="timeline-text">• Ensures guest's satisfaction by monitoring the service team to give a quality and efficient service.</p>
-                          <p class="timeline-text">• Monitor employee compliance with operational standards, along with other department and company policies and practices.</p>
-                          <p class="timeline-text">• Review sales reports, production reports, department expenses, labor costs, attendancereports, and other reports and documents related to company operations</p>
-                          <br>
-                          <hr>
-                        </div>
-                      </div>
-                      <!-- Skytop-->
-                      <div class="timeline-item">
-                        <div class="circle-dot">
-                          <h3 class="timeline-title">Waiter & Maintenance</h3>
-                          <h4 class="timeline-date">
-                            <i class="fa fa-university"></i> Skytop Club (Fontana Leisure Parks, Clark, Pampanga)</h4>
-                          <h4 class="timeline-date">
-                            <i class="fa fa-calendar"></i> August 2019 - September 2020</h4>
-                          <p class="timeline-text">• Greeting and serving customers, providing detailed information on menus and multi-tasking various front-of-the-house duties.</p>
-                          <p class="timeline-text">• Preserves excellent condition and functionality of our business premise by checking systems to identify any issues and assessing it.</p>
-                          <br>
-                          <hr>
-                        </div>
-                      </div>
-                      <!-- twins-->
-                      <div class="timeline-item">
-                        <div class="circle-dot">
-                          <h3 class="timeline-title">Graphic Designer and Service Provider Intern</h3>
-                          <h4 class="timeline-date">
-                            <i class="fa fa-university"></i> Twins Computer Printing Srvices (Camarin,Caloocan City)</h4>
-                          <h4 class="timeline-date">
-                            <i class="fa fa-calendar"></i> January 2019 - March 2019</h4>
-                          <p class="timeline-text">• Design a layout using Adobe Photoshop based on the data provided by the customer.</p>
-                          <p class="timeline-text">• Print a chosen layout by the customer on their desired platform such as tarpaulin, etc.</p>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+        <a href="#projects" class="scroll-cue mono"
+          >SCROLL TO EXPLORE <span>↓</span></a
+        >
+        <div class="section-index mono">01 / HELLO WORLD</div>
+      </section>
+      <div class="section-marquee" aria-hidden="true">
+        <div>
+          HARDWARE <span>✳</span> SOFTWARE <span>✳</span> CREATIVE THINKING
+          <span>✳</span> BUILDING BETTER THINGS <span>✳</span> HARDWARE
+          <span>✳</span> SOFTWARE <span>✳</span> CREATIVE THINKING
+          <span>✳</span>
         </div>
       </div>
-    </section>
-    <!-- === About end=== -->
-
-    <!-- === service start=== -->
-    <div class="service section" id="service">
-      <div class="container">
-        <div class="row">
-          <div class="section-title padd-15">
-            <h2>Services</h2>
+      <section
+        id="projects"
+        class="section project-section section-dark explorer-section"
+      >
+        <div class="shell">
+          <div class="section-head reveal">
+            <div>
+              <p class="eyebrow mono">02 / PROJECT ARCHIVE</p>
+              <h2>Open a <em>folder.</em></h2>
+            </div>
+            <p class="section-lead">
+              A collection of things I've designed, coded, tested, and learned
+              from. Pick a folder to explore the full case study.
+            </p>
+          </div>
+          <div
+            class="project-explorer reveal"
+            aria-label="Interactive project file explorer"
+          >
+            <div class="explorer-toolbar">
+              <span class="explorer-dots" aria-hidden="true"
+                ><i></i><i></i><i></i></span
+              ><span class="explorer-title mono"
+                ><i class="bi bi-folder2-open" aria-hidden="true"></i> justine /
+                workspace / projects</span
+              ><span class="explorer-status mono" id="projectCount"
+                >0 folders</span
+              >
+            </div>
+            <div class="explorer-layout">
+              <aside class="explorer-sidebar">
+                <p class="explorer-label mono">DIRECTORIES</p>
+                <div
+                  id="projectFilters"
+                  class="explorer-categories"
+                  role="group"
+                  aria-label="Filter project folders"
+                ></div>
+                <div class="explorer-note">
+                  <i class="bi bi-terminal" aria-hidden="true"></i
+                  ><span
+                    >Every folder has a story.<br />Click to open the
+                    details.</span
+                  >
+                </div>
+              </aside>
+              <div class="explorer-main">
+                <div class="explorer-breadcrumb mono">
+                  <i class="bi bi-house-door"></i><span>portfolio</span
+                  ><span>/</span
+                  ><strong id="folderBreadcrumb">all-projects</strong>
+                </div>
+                <div id="projectGrid" class="project-grid explorer-grid"></div>
+                <div class="explorer-foot mono">
+                  <span
+                    ><i class="bi bi-shield-check"></i> ORIGINAL WORK / ACADEMIC
+                    PROJECTS</span
+                  ><span>DOUBLE CLICK? JUST ONE CLICK.</span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="row">
-          <!-- photo/vid editing -->
-          <div class="service-item padd-15">
-            <div class="service-item-inner">
-              <div class="icon">
-                <i class="fa fa-image"></i>
-              </div>
-              <h4>Photo & Video Editing</h4>
-              <p>I edit photos and videos using Adobe Photoshop, Adobe Premiere Pro, Adobe Lightroom, Capcut, Filmora and CyberLink PowerDirector 365.</p>
+      </section>
+      <section id="about" class="section about-section section-dark">
+        <div class="orbit-lines" aria-hidden="true"></div>
+        <div class="shell about-layout">
+          <div class="about-gallery-wrap reveal">
+            <p class="eyebrow mono">03 / BEYOND THE SCREEN</p>
+            <div
+              class="gallery-stage"
+              id="galleryStage"
+              tabindex="0"
+              aria-label="Personal photo gallery. Swipe or use arrow keys."
+            ></div>
+            <div class="gallery-controls">
+              <button id="galleryPrev" aria-label="Previous photo">←</button
+              ><span id="galleryCounter" class="mono">01 / 06</span
+              ><button id="galleryNext" aria-label="Next photo">→</button>
             </div>
+            <p class="gallery-hint mono">DRAG / SWIPE / ARROW KEYS</p>
           </div>
-          <!-- graphic design -->
-          <div class="service-item padd-15">
-            <div class="service-item-inner">
-              <div class="icon">
-                <i class="fa fa-edit"></i>
-              </div>
-              <h4>Graphic Design</h4>
-              <p>I use Adobe Photoshop, Adobe InDesign, Adobe Illustrator, Canva and Sketch for graphic designing.</p>
-            </div>
+          <div class="about-copy reveal">
+            <span class="section-tag">A LITTLE ABOUT ME</span>
+            <h2>More than <br /><em>one discipline.</em></h2>
+            <p class="about-bio" id="aboutBio"></p>
+            <p id="aboutExtra"></p>
+            <div class="highlight-grid" id="aboutHighlights"></div>
+            <a class="text-link" href="#experience"
+              >Explore my journey <span>↗</span></a
+            >
           </div>
-          <!-- Web dev -->
-          <div class="service-item padd-15">
-            <div class="service-item-inner">
-              <div class="icon">
-                <i class="fa fa-code"></i>
-              </div>
-              <h4>Web Development</h4>
-              <p>I use Wordpress, HTML, CSS and Javascript for web developing</p>
-            </div>
-          </div>
-          <!-- Web design-->
-          <div class="service-item padd-15">
-            <div class="service-item-inner">
-              <div class="icon">
-                <i class="fa fa-desktop"></i>
-              </div>
-              <h4>Web Design</h4>
-              <p>I design website layout using WordPress, Wix, Google Web Designer, Weebly and Adobe Photoshop.</p>
-            </div>
-          </div>
-          <!-- Lan -->
-          <div class="service-item padd-15">
-            <div class="service-item-inner">
-              <div class="icon">
-                <i class="fa fa-sitemap"></i>
-              </div>
-              <h4>LAN Installation & Basic Troubleshooting</h4>
-              <p>I have hands-on experience and adequate knowledge on setting up a LAN network and troubleshooting electronics system and computer systems.</p>
-            </div>
-          </div>
-          <!-- team lead -->
-          <div class="service-item padd-15">
-            <div class="service-item-inner">
-              <div class="icon">
-                <i class="fa fa-handshake"></i>
-              </div>
-              <h4>Service Team Lead & Data Collection</h4>
-              <p>I can organize data, summarize reports, plan an event and monitor the flow of an operation. I use softwares such as MS Excel, Googlesheet, MS powerpoint, MS Access Database and more.</p>
-            </div>
-          </div>
-          
         </div>
+      </section>
+      <section id="skills" class="section skills-section section-dark">
+        <div class="shell">
+          <div class="section-head reveal">
+            <div>
+              <p class="eyebrow mono">04 / TECH STACK</p>
+              <h2>Tools I <em>work with.</em></h2>
+            </div>
+            <p class="section-lead">
+              No skill percentages. Just the languages, platforms, and
+              applications behind my work.
+            </p>
+          </div>
+          <div
+            class="skill-filters"
+            id="skillFilters"
+            role="group"
+            aria-label="Filter technical skills"
+          ></div>
+          <div class="skills-board reveal" id="skillsBoard">
+            <div class="skills-board-heading mono">
+              <span><i class="bi bi-grid-3x3-gap"></i> TECH STACK / INDEX</span
+              ><span id="skillsCount">00 TOOLS</span>
+            </div>
+            <div class="skills-tile-grid" id="skillsTiles"></div>
+          </div>
+          <div class="skills-ticker" aria-hidden="true">
+            <div class="skills-ticker-track" id="skillsTicker"></div>
+          </div>
+        </div>
+      </section>
+      <section id="experience" class="section journey-section section-dark">
+        <div class="shell">
+          <div class="section-head reveal">
+            <div>
+              <p class="eyebrow mono">05 / WORK EXPERIENCE</p>
+              <h2>Work shaped by <em>experience.</em></h2>
+            </div>
+            <p class="section-lead">
+              From technical maintenance and operations leadership to technical
+              support and customer-facing problem solving.
+            </p>
+          </div>
+          <div class="timeline" id="experienceTimeline"></div>
+        </div>
+      </section>
+      <section id="education" class="section education-section section-dark">
+        <div class="shell">
+          <div class="section-head reveal">
+            <div>
+              <p class="eyebrow mono">06 / EDUCATION & TRAINING</p>
+              <h2>Built on <em>curiosity.</em></h2>
+            </div>
+            <p class="section-lead">
+              Formal Computer Engineering studies and technical foundations.
+            </p>
+          </div>
+          <div class="timeline" id="educationTimeline"></div>
+        </div>
+      </section>
+      <section id="contact" class="section contact-section section-dark">
+        <div class="contact-glow"></div>
+        <div class="shell contact-layout">
+          <div class="reveal">
+            <p class="eyebrow mono">07 / LET'S CONNECT</p>
+            <h2>Have an idea?<br /><em>Let's build it.</em></h2>
+            <p>
+              Whether it's a project, an opportunity, or a good technical
+              conversation, my inbox is open.
+            </p>
+            <a
+              href="https://mail.google.com/mail/?view=cm&fs=1&to=justnherrera@gmail.com&su=Portfolio%20Inquiry"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="button magnetic"
+            >
+              <i class="bi bi-envelope-fill"></i>
+              <span>Send Email</span>
+              <i class="bi bi-arrow-up-right"></i>
+            </a>
+            <p class="mono email-hint">
+              OPENS GMAIL IN A NEW TAB.
+            </p>
+          </div>
+          <div class="contact-aside glass reveal">
+            <div class="contact-aside-top">
+              <img src="images/brand/fav.png" alt="" /><span
+                class="live-dot"
+              ></span>
+            </div>
+            <p class="mono">CONTACT CHANNEL / 01</p>
+            <h3>Email is the best place to start.</h3>
+            <a id="emailText" href="mailto:justnherrera@gmail.com"></a
+            ><button id="copyEmail" class="copy-button">
+              Copy address <span>⧉</span>
+            </button>
+            <div class="social-row" id="contactSocial"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="shell footer-inner">
+        <a class="brand" href="#home"
+          ><img src="images/brand/fav.png" alt="" /><span
+            >JSTN<span class="accent">.</span></span
+          ></a
+        >
+        <p>
+          Built with curiosity. Refined over time. © 2023–<span
+            id="copyright-year"
+          ></span>
+          Justine Herrera.
+        </p>
+        <div id="footerSocial" class="footer-social"></div>
+        <a class="back-top mono" href="#home">BACK TO TOP ↑</a>
+      </div>
+    </footer>
+    <div
+      class="modal-backdrop"
+      id="projectModal"
+      role="presentation"
+      aria-hidden="true"
+    >
+      <div
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalTitle"
+        tabindex="-1"
+      >
+        <button
+          class="modal-close"
+          id="modalClose"
+          aria-label="Close project details"
+        >
+          ✕
+        </button>
+        <div id="modalContent"></div>
       </div>
     </div>
-    <!-- === service end=== -->
-    
-    <!-- === Project start=== -->
-    <section class="project section" id="project">
-      <div class="container">
-        <div class="row">
-          <div class="section-title padd-15">
-            <h2>Projects</h2>
-          </div>
-        </div>
-        <div class="row">
-          <div class="project-heading padd-15">
-            <h2>Recent Projects :</h2>
-          </div>
-        </div>
-        <div class="row">
-          <!-- project item start-->
-          <div class="project-item padd-15">
-            <div class="project-item-inner shadow-dark">
-              <div class="project-img">
-                <img src="images/proj1.png" alt="folder">
-              </div>
-            </div>
-          </div>
-          <!-- project item end-->
-
-          <!-- project item2 start-->
-          <div class="project-item padd-15">
-            <div class="project-item-inner shadow-dark">
-              <div class="project-img">
-                <img src="images/proj1.png" alt="folder">
-              </div>
-            </div>
-          </div>
-          <!-- project item2 end-->
-          
-          <!-- project item3 start-->
-          <div class="project-item padd-15">
-            <div class="project-item-inner shadow-dark">
-              <div class="project-img">
-                <img src="images/proj1.png" alt="folder">
-              </div>
-            </div>
-          </div>
-          <!-- project item3 end-->
-
-          <!-- project item4 start-->
-          <div class="project-item padd-15">
-            <div class="project-item-inner shadow-dark">
-              <div class="project-img">
-                <img src="images/proj1.png" alt="folder">
-              </div>
-            </div>
-          </div>
-          <!-- project item4 end-->
-
-          <!-- project item5 start-->
-          <div class="project-item padd-15">
-            <div class="project-item-inner shadow-dark">
-              <div class="project-img">
-                <img src="images/proj1.png" alt="folder">
-              </div>
-            </div>
-          </div>
-          <!-- project item5 end-->
-          
-          <!-- project item6 start-->
-          <div class="project-item padd-15">
-            <div class="project-item-inner shadow-dark">
-              <div class="project-img">
-                <img src="images/proj1.png" alt="folder">
-              </div>
-            </div>
-          </div>
-          <!-- project item6 end-->
-
-        </div>
-      </div>
-    </section>
-    <!-- === Project start=== -->
-
-    <!-- === Contact start=== -->
-    <section class="contact section" id="contact">
-      <div class="container">
-        <div class="row">
-          <div class="section-title padd-15">
-            <h2>Contact Me</h2>
-          </div>
-        </div>
-        <h3 class="contact-title padd-15">Do You Have Any Questions?</h3>
-        <h4 class="contact-sub-title padd-15">REACH ME OUT!!</h4>
-        <div class="row">
-          <!-- contact info item start -->
-          <div class="contact-info-item">
-            <div class="icon"><i class="fa fa-phone"></i></div>
-            <h4>Call Me At</h4>
-            <p>+63 936 966 1914</p>
-            <p>+63 969 069 8939</p>
-          </div>
-          <!-- contact info  item  end -->
-          <!-- contact info item start -->
-          <div class="contact-info-item">
-            <div class="icon"><i class="fa fa-map-pin"></i></div>
-            <h4>Address</h4>
-            <p>Ph7b, Blk33, Pkg6, Lot, Bagong Silang, Caloocan City</p>
-          </div>
-          <!-- contact info  item  end -->
-          <!-- contact info item start -->
-          <div class="contact-info-item">
-            <div class="icon"><i class="fa fa-envelope"></i></div>
-            <h4>Email</h4>
-            <p>justnherrera@gmail.com</p>
-          </div>
-          <!-- contact info  item  end -->
-          <!-- Contact info item start -->
-          <div class="contact-info-item">
-            <div class="icon"><i class="fa fa-user-circle"></i></div>
-            <h4>Facebook</h4>
-            <a href="https://www.facebook.com/jstn.hererra" target="_blank"><p>www.facebook.com/jstn.hererra</p></a>
-          </div>
-          <!-- Contact info item end -->
-        </div>
-        <h3 class="contact-title padd-15">SEND ME AN EMAIL</h3>
-        <h4 class="contact-sub-title padd-15">I AM RESPONSIVE TO MESSEGES</h4>
-        <!-- Contact form -->
-        <div class="row">
-          <div class="contact-form padd-15">
-            <div class="row">
-              <div class="form-item col-6 padd-15">
-                <div class="form-group">
-                  <input type="text" class="form-control" placeholder="Name">
-                </div>
-              </div>
-              <div class="form-item col-6 padd-15">
-                <div class="form-group">
-                  <input type="text" class="form-control" placeholder="Email">
-                </div>
-              </div>
-            </div>
-            <div class="row">
-              <div class="form-item col-12 padd-15">
-               <div class="form-group">
-                <input type="text" class="form-control" placeholder="Subject">
-               </div>
-              </div>
-            </div>
-            <div class="row">
-              <div class="form-item col-12 padd-15">
-               <div class="form-group">
-                <textarea name="" class="form-control" id="" placeholder="Message"></textarea>
-               </div>
-              </div>
-            </div>
-              <div class="row">
-                <div class="form-item col-12 padd-15">
-                  <button type="submit" class="btn">Submit Message</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <!-- === Contact end=== -->
-  </div>
-  <!-- === Main Content end === -->
-
-
-  <!-- ======= STYLE SWTICHER START ====== -->
-    <div class="style-switcher">
-      <div class="style-switcher-toggler s-icon">
-        <i class="fas fa-cog fa-spin"></i>
-      </div>
-      <div class="day-night s-icon">
-        <i class="fas "></i>
-      </div>
-      <h4>Theme Colors</h4>
-      <div class="colors">
-        <span class="color-1" onclick="setActiveStyle('color-1')"></span>
-        <span class="color-2" onclick="setActiveStyle('color-2')"></span>
-        <span class="color-3" onclick="setActiveStyle('color-3')"></span>
-        <span class="color-4" onclick="setActiveStyle('color-4')"></span>
-        <span class="color-5" onclick="setActiveStyle('color-5')"></span>
-      </div>
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+      <button
+        class="lightbox-close"
+        id="lightboxClose"
+        aria-label="Close enlarged image"
+      >
+        ✕</button
+      ><img id="lightboxImage" alt="Enlarged project screenshot" />
     </div>
-  <!-- ======= STYLE SWTICHER END ====== -->
-
-  <!-- === Javascript files === -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js" referrerpolicy="no-referrer"></script>
-  <script src="js/script.js"></script>
-  <script src="js/style-switcher.js"></script>
-  <!-- ======================== -->
-</body>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
 </html>

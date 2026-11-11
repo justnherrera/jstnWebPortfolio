@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="Project case study by Justine Herrera" />
+    <meta name="theme-color" content="#07121d" />
+    <title>Project Case Study | Justine Herrera</title>
+    <link rel="icon" href="../images/brand/fav.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+    <style>
+      .case-body {
+        background: var(--bg);
+        color: var(--text);
+      }
+      .case-header {
+        height: 80px;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+      }
+      .case-header .links {
+        display: flex;
+        gap: 18px;
+        align-items: center;
+        font-size: 0.85rem;
+      }
+      .case-wrapper {
+        padding: 80px 0;
+      }
+      .case-hero .eyebrow {
+        color: var(--aqua);
+      }
+      .case-hero h1 {
+        font: 700 clamp(3.2rem, 8vw, 7.5rem)/0.98 var(--display);
+        letter-spacing: -0.085em;
+        margin-bottom: 22px;
+      }
+      .case-hero > p:not(.eyebrow) {
+        font-size: 1.14rem;
+        color: var(--muted);
+        max-width: 670px;
+        margin-bottom: 35px;
+      }
+      .case-hero > img {
+        width: 100%;
+        height: min(55vw, 570px);
+        object-fit: contain;
+        background: var(--bg-2);
+        border: 1px solid var(--line);
+        border-radius: 22px;
+      }
+      .case-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+        margin: 55px 0 75px;
+      }
+      .case-grid > div {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 30px;
+      }
+      .case-grid h2 {
+        font-size: 1.35rem;
+        letter-spacing: -0.04em;
+        color: var(--aqua);
+      }
+      .case-grid p {
+        color: var(--muted);
+        margin-bottom: 0;
+      }
+      .case-gallery-heading {
+        font-size: 2.8rem;
+      }
+      .case-gallery {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+        margin-bottom: 55px;
+      }
+      .case-gallery button {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--card);
+        padding: 0;
+        min-height: 180px;
+      }
+      .case-gallery img {
+        width: 100%;
+        height: 300px;
+        object-fit: contain;
+        transition: transform 0.3s;
+      }
+      .case-gallery button:hover img {
+        transform: scale(1.04);
+      }
+      .case-paging {
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+        border-top: 1px solid var(--line);
+        padding-top: 24px;
+      }
+      .case-paging a {
+        color: var(--aqua);
+        font-size: 0.9rem;
+      }
+      .case-footer {
+        border-top: 1px solid var(--line);
+        padding: 25px 0;
+        color: var(--muted);
+        font-size: 0.8rem;
+      }
+      .case-footer .shell {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      @media (max-width: 650px) {
+        .case-wrapper {
+          padding: 45px 0;
+        }
+        .case-grid,
+        .case-gallery {
+          grid-template-columns: 1fr;
+        }
+        .case-header .links {
+          gap: 8px;
+        }
+        .case-hero > img {
+          height: 330px;
+        }
+        .case-gallery img {
+          height: 240px;
+        }
+        .case-paging {
+          flex-direction: column;
+        }
+        .case-grid > div {
+          padding: 23px;
+        }
+      }
+    </style>
+    <script src="../js/data.js" defer></script>
+    <script src="../js/main.js" defer></script>
+  </head>
+  <body class="case-body" data-page="case-study">
+    <div id="scrollProgress" class="scroll-progress"></div>
+    <header class="shell case-header">
+      <a class="brand" href="../index.html#home"
+        ><img src="../images/brand/fav.png" alt="" /><span
+          >JSTN<span class="accent">.</span></span
+        ></a
+      >
+      <div class="links">
+        <a href="../index.html#projects">← All projects</a>
+      </div>
+    </header>
+    <main class="shell case-wrapper">
+      <article id="caseContent"></article>
+      <nav class="case-paging" aria-label="Other projects">
+        <a id="casePrev" href="#"></a><a id="caseNext" href="#"></a>
+      </nav>
+    </main>
+    <footer class="case-footer">
+      <div class="shell">
+        <span>© Justine Herrera</span
+        ><a href="../index.html#contact">Get in touch ↗</a>
+      </div>
+    </footer>
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+      <button
+        class="lightbox-close"
+        id="lightboxClose"
+        aria-label="Close enlarged image"
+      >
+        ✕</button
+      ><img id="lightboxImage" alt="Enlarged project screenshot" />
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+  </body>
+</html>
