@@ -78,7 +78,6 @@ window.PORTFOLIO = {
     { src: "images/personal/personal-03.webp", alt: "Justine personal photo" },
     { src: "images/personal/personal-04.webp", alt: "Justine personal photo" },
     { src: "images/personal/personal-01.jpg", alt: "Justine personal photo" },
-
   ],
   skills: [
     {
@@ -171,6 +170,21 @@ window.PORTFOLIO = {
       category: "Hardware & Networking",
       symbol: "router",
     },
+    {
+      name: "Pega (Member Composite)",
+      category: "Business Systems",
+      icon: "bi-person-vcard",
+    },
+    {
+      name: "ServiceNow",
+      category: "Business Systems",
+      icon: "bi-ticket-detailed",
+    },
+    {
+      name: "Genesys Cloud CX",
+      category: "Business Systems",
+      icon: "bi-headset",
+    },
   ],
   projects: [
     {
@@ -217,7 +231,8 @@ window.PORTFOLIO = {
     },
     {
       id: "jeepney",
-      title: "IoT Passenger Tracking & Fleet Management System for Modern Jeepneys",
+      title:
+        "IoT Passenger Tracking & Fleet Management System for Modern Jeepneys",
       tagline:
         "Connected public transport visibility for commuters and operators.",
       category: "IoT",
@@ -289,7 +304,8 @@ window.PORTFOLIO = {
     {
       id: "analytics",
       title: "Python Data Analysis & Visualization",
-      tagline: "Browse separate Python activities, code notebooks and visualizations.",
+      tagline:
+        "Browse separate Python activities, code notebooks and visualizations.",
       category: "Data",
       date: "2023-03",
       status: "Academic project",
@@ -297,7 +313,14 @@ window.PORTFOLIO = {
       shape: "rectangle",
       thumbnail: "images/projects/python-analytics/python.jpg",
       gallery: ["images/projects/python-analytics/python-archive-cover.webp"],
-      children: ['data-cleaning', 'outliers', 'wine', 'nba', 'regression', 'earthquakes'],
+      children: [
+        "data-cleaning",
+        "outliers",
+        "wine",
+        "nba",
+        "regression",
+        "earthquakes",
+      ],
       summary:
         "An expandable archive of individual Python data-analysis activities, each with its own notebook, visualizations and project record.",
       problem:
@@ -308,7 +331,11 @@ window.PORTFOLIO = {
       results:
         "Applied Python, pandas, NumPy, and Matplotlib to process datasets, perform exploratory data analysis, and present information through graphical visualizations, demonstrating foundational skills in data interpretation and analytical problem-solving.",
       technologies: ["Python", "pandas", "NumPy", "Matplotlib"],
-      features: ["Six individual activities", "Interactive subfolders", "Notebook downloads"],
+      features: [
+        "Six individual activities",
+        "Interactive subfolders",
+        "Notebook downloads",
+      ],
       live: "",
       github: "",
       placeholderNotes: "",
@@ -316,201 +343,200 @@ window.PORTFOLIO = {
   ],
   activities: [
     {
-        "id": "data-cleaning",
-        "title": "Data Cleaning & Missing Values",
-        "tagline": "Preprocessing missing and inconsistent records using pandas.",
-        "date": "2023-03",
-        "status": "Academic exercise",
-        "thumbnail": "images/projects/python-analytics/data-cleaning-thumbnail.webp",
-        "gallery": [
-            "images/projects/python-analytics/cleaning.png",
-            "images/projects/python-analytics/cleaning2.png",
-            "images/projects/python-analytics/cleaning3.png",
-        ],
-        "summary": "An academic exercise in loading a small housing dataset, identifying missing values and practicing replacement and preprocessing operations in pandas.",
-        "problem": "Missing or inconsistent values can interfere with analysis and need to be examined before calculating or visualizing results.",
-        "solution": "Explored null detection, CSV missing-value markers, and fill operations on housing records.",
-        "role": "Wrote and ran Python notebook cells to inspect a sample dataset and practice pandas data-cleaning methods.",
-        "results": "Notebook documents missing-value checks and replacement examples. No verified business metrics or downstream model evaluation are provided.",
-        "technologies": [
-            "Python",
-            "pandas",
-            "NumPy",
-            "Data Cleaning"
-        ],
-        "features": [
-            "Missing-value checks",
-            "CSV preprocessing",
-            "Null-value replacement",
-            "Tabular data inspection"
-        ],
-        "source": "assets/notebooks/data-cleaning.ipynb",
-        "dataset": "assets/datasets/Missing_Data.csv",
-        "category": "Data",
-        "shape": "rectangle",
-        "featured": false,
-        "live": "",
-        "github": "",
-        "placeholderNotes": ""
+      id: "data-cleaning",
+      title: "Data Cleaning & Missing Values",
+      tagline: "Preprocessing missing and inconsistent records using pandas.",
+      date: "2023-03",
+      status: "Academic exercise",
+      thumbnail:
+        "images/projects/python-analytics/data-cleaning-thumbnail.webp",
+      gallery: [
+        "images/projects/python-analytics/cleaning.png",
+        "images/projects/python-analytics/cleaning2.png",
+        "images/projects/python-analytics/cleaning3.png",
+      ],
+      summary:
+        "An academic exercise in loading a small housing dataset, identifying missing values and practicing replacement and preprocessing operations in pandas.",
+      problem:
+        "Missing or inconsistent values can interfere with analysis and need to be examined before calculating or visualizing results.",
+      solution:
+        "Explored null detection, CSV missing-value markers, and fill operations on housing records.",
+      role: "Wrote and ran Python notebook cells to inspect a sample dataset and practice pandas data-cleaning methods.",
+      results:
+        "Notebook documents missing-value checks and replacement examples. No verified business metrics or downstream model evaluation are provided.",
+      technologies: ["Python", "pandas", "NumPy", "Data Cleaning"],
+      features: [
+        "Missing-value checks",
+        "CSV preprocessing",
+        "Null-value replacement",
+        "Tabular data inspection",
+      ],
+      source: "assets/notebooks/data-cleaning.ipynb",
+      dataset: "assets/datasets/Missing_Data.csv",
+      category: "Data",
+      shape: "rectangle",
+      featured: false,
+      live: "",
+      github: "",
+      placeholderNotes: "",
     },
     {
-        "id": "outliers",
-        "title": "Outlier Detection",
-        "tagline": "Exploring distributions, quantiles, and unusual observations.",
-        "date": "2023-03",
-        "status": "Academic exercise",
-        "thumbnail": "images/projects/python-analytics/outliers-thumbnail.webp",
-        "gallery": [
-            "images/projects/python-analytics/outlier-histogram.webp",
-            "images/projects/python-analytics/outlier-scatter.webp"
-        ],
-        "summary": "A Python notebook for exploring numerical distributions and spotting observations outside selected quantile bounds.",
-        "problem": "Unusually high or low observations can affect how datasets are summarized and interpreted.",
-        "solution": "Used visualizations and quantile-based boundaries to investigate outlying values in sample age data.",
-        "role": "Prepared exploratory plots and tested quantile-based filtering in Python.",
-        "results": "Histogram, scatter plot and quantile-filtering code are included; no formal anomaly-detection accuracy measure was established.",
-        "technologies": [
-            "Python",
-            "pandas",
-            "NumPy",
-            "Seaborn",
-            "Matplotlib"
-        ],
-        "features": [
-            "Histogram",
-            "Scatter plot",
-            "Quantile calculations",
-            "Outlier filtering"
-        ],
-        "source": "assets/notebooks/outlier-detection.ipynb",
-        "category": "Data",
-        "shape": "rectangle",
-        "featured": false,
-        "live": "",
-        "github": "",
-        "placeholderNotes": ""
+      id: "outliers",
+      title: "Outlier Detection",
+      tagline: "Exploring distributions, quantiles, and unusual observations.",
+      date: "2023-03",
+      status: "Academic exercise",
+      thumbnail: "images/projects/python-analytics/outliers-thumbnail.webp",
+      gallery: [
+        "images/projects/python-analytics/outlier-histogram.webp",
+        "images/projects/python-analytics/outlier-scatter.webp",
+      ],
+      summary:
+        "A Python notebook for exploring numerical distributions and spotting observations outside selected quantile bounds.",
+      problem:
+        "Unusually high or low observations can affect how datasets are summarized and interpreted.",
+      solution:
+        "Used visualizations and quantile-based boundaries to investigate outlying values in sample age data.",
+      role: "Prepared exploratory plots and tested quantile-based filtering in Python.",
+      results:
+        "Histogram, scatter plot and quantile-filtering code are included; no formal anomaly-detection accuracy measure was established.",
+      technologies: ["Python", "pandas", "NumPy", "Seaborn", "Matplotlib"],
+      features: [
+        "Histogram",
+        "Scatter plot",
+        "Quantile calculations",
+        "Outlier filtering",
+      ],
+      source: "assets/notebooks/outlier-detection.ipynb",
+      category: "Data",
+      shape: "rectangle",
+      featured: false,
+      live: "",
+      github: "",
+      placeholderNotes: "",
     },
     {
-        "id": "wine",
-        "title": "Wine Dataset Exploration",
-        "tagline": "Visualizing wine ratings, prices, varieties, and regions.",
-        "date": "2023-03",
-        "status": "Academic exercise",
-        "thumbnail": "images/projects/python-analytics/wine-thumbnail.webp",
-        "gallery": [
-            "images/projects/python-analytics/wine-country-prices.webp",
-            "images/projects/python-analytics/wine-variety-price.webp",
-            "images/projects/python-analytics/wine-province-ratings.webp"
-        ],
-        "summary": "Exploratory analysis of a wine reviews dataset to practice filtering and comparing ratings, prices, grape varieties and regions.",
-        "problem": "A large table of product descriptions and ratings is difficult to compare without visual grouping.",
-        "solution": "Used pandas filters and Seaborn/Matplotlib charts to compare selected wine attributes.",
-        "role": "Developed notebook-based exploratory charts and filtered the dataset by ratings, varieties and country.",
-        "results": "Includes screenshots of price distributions, wine variety comparisons, and ratings by province. Charts are academic examples, not validated business conclusions.",
-        "technologies": [
-            "Python",
-            "pandas",
-            "Seaborn",
-            "Matplotlib",
-            "EDA"
-        ],
-        "features": [
-            "Rating filters",
-            "Variety comparisons",
-            "Country price box plot",
-            "Province-rating visualization"
-        ],
-        "source": "assets/notebooks/wine-dataset-exploration.ipynb",
-        "category": "Data",
-        "shape": "rectangle",
-        "featured": false,
-        "live": "",
-        "github": "",
-        "placeholderNotes": ""
+      id: "wine",
+      title: "Wine Dataset Exploration",
+      tagline: "Visualizing wine ratings, prices, varieties, and regions.",
+      date: "2023-03",
+      status: "Academic exercise",
+      thumbnail: "images/projects/python-analytics/wine-thumbnail.webp",
+      gallery: [
+        "images/projects/python-analytics/wine-country-prices.webp",
+        "images/projects/python-analytics/wine-variety-price.webp",
+        "images/projects/python-analytics/wine-province-ratings.webp",
+      ],
+      summary:
+        "Exploratory analysis of a wine reviews dataset to practice filtering and comparing ratings, prices, grape varieties and regions.",
+      problem:
+        "A large table of product descriptions and ratings is difficult to compare without visual grouping.",
+      solution:
+        "Used pandas filters and Seaborn/Matplotlib charts to compare selected wine attributes.",
+      role: "Developed notebook-based exploratory charts and filtered the dataset by ratings, varieties and country.",
+      results:
+        "Includes screenshots of price distributions, wine variety comparisons, and ratings by province. Charts are academic examples, not validated business conclusions.",
+      technologies: ["Python", "pandas", "Seaborn", "Matplotlib", "EDA"],
+      features: [
+        "Rating filters",
+        "Variety comparisons",
+        "Country price box plot",
+        "Province-rating visualization",
+      ],
+      source: "assets/notebooks/wine-dataset-exploration.ipynb",
+      category: "Data",
+      shape: "rectangle",
+      featured: false,
+      live: "",
+      github: "",
+      placeholderNotes: "",
     },
     {
-        "id": "nba",
-        "title": "NBA Dataset Analysis",
-        "tagline": "Investigating player profiles and draft-related statistics.",
-        "date": "2023-03",
-        "status": "Academic assessment",
-        "thumbnail": "images/projects/python-analytics/nba-thumbnail.webp",
-        "gallery": [
-            "images/projects/python-analytics/nba.png",
-            "images/projects/python-analytics/nba2.png",
-            "images/projects/python-analytics/nba3.png", 
-            "images/projects/python-analytics/nba4.png",
-            "images/projects/python-analytics/nba5.png",
-            "images/projects/python-analytics/nba6.png",
-            "images/projects/python-analytics/nba7.png",
-        ],
-        "summary": "A midterm Python data analysis exercise using NBA player data, including player attributes, schools, draft positions and season statistics.",
-        "problem": "Player-level records require exploration and summarization before patterns can be compared.",
-        "solution": "Used pandas inspection, descriptive statistics, missing-value checks and cross-tabulation of college and draft round.",
-        "role": "Prepared the notebook, investigated the dataset, and generated descriptive summaries and comparisons.",
-        "results": "The uploaded notebook contains dataset inspection, descriptive statistics and draft-related cross-tabulations. The stylized thumbnail is illustrative; no numerical findings are claimed here.",
-        "technologies": [
-            "Python",
-            "pandas",
-            "NumPy",
-            "Seaborn",
-            "Matplotlib"
-        ],
-        "features": [
-            "Dataset profiling",
-            "Descriptive statistics",
-            "Missing-value assessment",
-            "Cross-tabulation"
-        ],
-        "source": "assets/notebooks/nba-dataset-analysis.ipynb",
-        "dataset": "assets/datasets/NBA_Dataset.csv",
-        "category": "Data",
-        "shape": "rectangle",
-        "featured": false,
-        "live": "",
-        "github": "",
-        "placeholderNotes": ""
+      id: "nba",
+      title: "NBA Dataset Analysis",
+      tagline: "Investigating player profiles and draft-related statistics.",
+      date: "2023-03",
+      status: "Academic assessment",
+      thumbnail: "images/projects/python-analytics/nba-thumbnail.webp",
+      gallery: [
+        "images/projects/python-analytics/nba.png",
+        "images/projects/python-analytics/nba2.png",
+        "images/projects/python-analytics/nba3.png",
+        "images/projects/python-analytics/nba4.png",
+        "images/projects/python-analytics/nba5.png",
+        "images/projects/python-analytics/nba6.png",
+        "images/projects/python-analytics/nba7.png",
+      ],
+      summary:
+        "A midterm Python data analysis exercise using NBA player data, including player attributes, schools, draft positions and season statistics.",
+      problem:
+        "Player-level records require exploration and summarization before patterns can be compared.",
+      solution:
+        "Used pandas inspection, descriptive statistics, missing-value checks and cross-tabulation of college and draft round.",
+      role: "Prepared the notebook, investigated the dataset, and generated descriptive summaries and comparisons.",
+      results:
+        "The uploaded notebook contains dataset inspection, descriptive statistics and draft-related cross-tabulations. The stylized thumbnail is illustrative; no numerical findings are claimed here.",
+      technologies: ["Python", "pandas", "NumPy", "Seaborn", "Matplotlib"],
+      features: [
+        "Dataset profiling",
+        "Descriptive statistics",
+        "Missing-value assessment",
+        "Cross-tabulation",
+      ],
+      source: "assets/notebooks/nba-dataset-analysis.ipynb",
+      dataset: "assets/datasets/NBA_Dataset.csv",
+      category: "Data",
+      shape: "rectangle",
+      featured: false,
+      live: "",
+      github: "",
+      placeholderNotes: "",
     },
     {
-        "id": "regression",
-        "title": "MLBB Linear Regression",
-        "tagline": "Examining relationships between hero statistics and esports wins.",
-        "date": "2023-03",
-        "status": "Academic final project",
-        "thumbnail": "images/projects/python-analytics/regression-thumbnail.webp",
-        "gallery": [
-            "images/projects/python-analytics/mlbb-precalculation-plot.webp",
-            "images/projects/python-analytics/mlbb-actual-vs-predicted.webp"
-        ],
-        "summary": "An academic linear regression exercise using Mobile Legends hero statistics and esports wins to practice parameter estimation and prediction plots.",
-        "problem": "It is not immediately clear whether individual hero attributes explain differences in competitive win counts.",
-        "solution": "Explored hero attribute relationships using manual linear regression calculations, visualization and a scikit-learn model.",
-        "role": "Implemented Python notebook calculations for linear regression and examined actual-versus-predicted visualizations.",
-        "results": "The notebook and plots are included. The supplied actual-versus-predicted screenshot shows a weak-looking relationship; no reliable predictive accuracy claim is made.",
-        "technologies": [
-            "Python",
-            "pandas",
-            "NumPy",
-            "scikit-learn",
-            "Matplotlib",
-            "Seaborn"
-        ],
-        "features": [
-            "Feature comparison",
-            "Manual regression equations",
-            "Prediction visualization",
-            "Actual vs predicted plot"
-        ],
-        "source": "assets/notebooks/mlbb-linear-regression.ipynb",
-        "dataset": "assets/datasets/Mlbb_Heroes.csv",
-        "category": "Data",
-        "shape": "rectangle",
-        "featured": false,
-        "live": "",
-        "github": "",
-        "placeholderNotes": ""
+      id: "regression",
+      title: "MLBB Linear Regression",
+      tagline:
+        "Examining relationships between hero statistics and esports wins.",
+      date: "2023-03",
+      status: "Academic final project",
+      thumbnail: "images/projects/python-analytics/regression-thumbnail.webp",
+      gallery: [
+        "images/projects/python-analytics/mlbb-precalculation-plot.webp",
+        "images/projects/python-analytics/mlbb-actual-vs-predicted.webp",
+      ],
+      summary:
+        "An academic linear regression exercise using Mobile Legends hero statistics and esports wins to practice parameter estimation and prediction plots.",
+      problem:
+        "It is not immediately clear whether individual hero attributes explain differences in competitive win counts.",
+      solution:
+        "Explored hero attribute relationships using manual linear regression calculations, visualization and a scikit-learn model.",
+      role: "Implemented Python notebook calculations for linear regression and examined actual-versus-predicted visualizations.",
+      results:
+        "The notebook and plots are included. The supplied actual-versus-predicted screenshot shows a weak-looking relationship; no reliable predictive accuracy claim is made.",
+      technologies: [
+        "Python",
+        "pandas",
+        "NumPy",
+        "scikit-learn",
+        "Matplotlib",
+        "Seaborn",
+      ],
+      features: [
+        "Feature comparison",
+        "Manual regression equations",
+        "Prediction visualization",
+        "Actual vs predicted plot",
+      ],
+      source: "assets/notebooks/mlbb-linear-regression.ipynb",
+      dataset: "assets/datasets/Mlbb_Heroes.csv",
+      category: "Data",
+      shape: "rectangle",
+      featured: false,
+      live: "",
+      github: "",
+      placeholderNotes: "",
     },
-],
+  ],
   experience: [
     {
       date: "2024 — 2026",
