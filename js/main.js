@@ -467,42 +467,91 @@
     return [...D.projects, ...(D.activities || [])].find((p) => p.id === id);
   }
   function projects() {
-    const grid = $("#projectGrid"), filters = $("#projectFilters"),
-      count = $("#projectCount"), crumb = $("#folderBreadcrumb");
+    const grid = $("#projectGrid"),
+      filters = $("#projectFilters"),
+      count = $("#projectCount"),
+      crumb = $("#folderBreadcrumb");
     if (!grid) return;
-    let currentCategory = "All", currentFolder = null;
+    let currentCategory = "All",
+      currentFolder = null;
     const categories = ["All", ...new Set(D.projects.map((p) => p.category))];
-    filters.innerHTML = categories.map((c) =>
-      `<button class="explorer-category ${c === "All" ? "active" : ""}" data-category="${esc(c)}" aria-pressed="${c === "All"}"><i class="bi bi-${c === "All" ? "collection" : c === "Web" ? "code-slash" : c === "Data" ? "bar-chart" : c === "IoT" ? "cpu" : "folder"}" aria-hidden="true"></i><span>${esc(c === "All" ? "All Projects" : c)}</span><small>${c === "All" ? D.projects.length : D.projects.filter((p) => p.category === c).length}</small></button>`
-    ).join("");
-    function folderCard(p,i) {
+    filters.innerHTML = categories
+      .map(
+        (c) =>
+          `<button class="explorer-category ${c === "All" ? "active" : ""}" data-category="${esc(c)}" aria-pressed="${c === "All"}"><i class="bi bi-${c === "All" ? "collection" : c === "Web" ? "code-slash" : c === "Data" ? "bar-chart" : c === "IoT" ? "cpu" : "folder"}" aria-hidden="true"></i><span>${esc(c === "All" ? "All Projects" : c)}</span><small>${c === "All" ? D.projects.length : D.projects.filter((p) => p.category === c).length}</small></button>`,
+      )
+      .join("");
+    function folderCard(p, i) {
       const nested = !!p.children?.length;
-      return `<button type="button" class="project-folder ${nested ? "folder-nested" : ""}" data-${nested ? "folder" : "project"}="${esc(p.id)}" aria-label="${nested ? "Browse" : "Open"} ${esc(p.title)} ${nested ? "activity folders" : "project details"}" style="--folder-delay:${i*55}ms"><span class="folder-tab"><i class="bi bi-${nested ? "folder2-open" : "folder-fill"}" aria-hidden="true"></i> ${esc(p.category.toUpperCase())} / ${esc(p.date)}</span><span class="folder-preview"><img src="${asset(p.thumbnail)}" alt="${esc(p.title)} thumbnail" loading="lazy"><span class="folder-open"><i class="bi bi-${nested ? "folder2-open" : "arrow-up-right"}"></i></span></span><span class="folder-info"><span class="folder-title">${esc(p.title)}</span><span class="folder-summary">${esc(p.tagline)}</span><span class="folder-tags">${p.technologies.slice(0,3).map(t=>`<span>${esc(t)}</span>`).join("")}</span><span class="folder-status mono">${nested ? p.children.length + " ACTIVITY FOLDERS" : esc(p.status)} <i class="bi bi-arrow-right" aria-hidden="true"></i></span></span></button>`;
+      return `<button type="button" class="project-folder ${nested ? "folder-nested" : ""}" data-${nested ? "folder" : "project"}="${esc(p.id)}" aria-label="${nested ? "Browse" : "Open"} ${esc(p.title)} ${nested ? "activity folders" : "project details"}" style="--folder-delay:${i * 55}ms"><span class="folder-tab"><i class="bi bi-${nested ? "folder2-open" : "folder-fill"}" aria-hidden="true"></i> ${esc(p.category.toUpperCase())} / ${esc(p.date)}</span><span class="folder-preview"><img src="${asset(p.thumbnail)}" alt="${esc(p.title)} thumbnail" loading="lazy"><span class="folder-open"><i class="bi bi-${nested ? "folder2-open" : "arrow-up-right"}"></i></span></span><span class="folder-info"><span class="folder-title">${esc(p.title)}</span><span class="folder-summary">${esc(p.tagline)}</span><span class="folder-tags">${p.technologies
+        .slice(0, 3)
+        .map((t) => `<span>${esc(t)}</span>`)
+        .join(
+          "",
+        )}</span><span class="folder-status mono">${nested ? p.children.length + " ACTIVITY FOLDERS" : esc(p.status)} <i class="bi bi-arrow-right" aria-hidden="true"></i></span></span></button>`;
     }
     function draw() {
-      const parent = D.projects.find(p=>p.id===currentFolder);
-      const ps = parent ? (D.activities || []).filter(a=>parent.children.includes(a.id)).sort((a,b)=>a.title.localeCompare(b.title)) : sortedProjects(currentCategory);
+      const parent = D.projects.find((p) => p.id === currentFolder);
+      const ps = parent
+        ? (D.activities || [])
+            .filter((a) => parent.children.includes(a.id))
+            .sort((a, b) => a.title.localeCompare(b.title))
+        : sortedProjects(currentCategory);
       grid.innerHTML = ps.map(folderCard).join("");
-      if(count) count.textContent = ps.length + (ps.length===1 ? " folder" : " folders");
-      if(crumb) {
-        const categorySlug=currentCategory==="All" ? "all-projects" : currentCategory.toLowerCase().replace(/\s+/g,"-");
-        crumb.innerHTML = parent ? `<button type="button" class="crumb-back" data-folder-back aria-label="Back to ${esc(categorySlug)}"><i class="bi bi-arrow-left"></i> ${esc(categorySlug)}</button><span class="crumb-separator">/</span><strong>${esc(parent.title)}</strong>` : esc(categorySlug);
+      if (count)
+        count.textContent =
+          ps.length + (ps.length === 1 ? " folder" : " folders");
+      if (crumb) {
+        const categorySlug =
+          currentCategory === "All"
+            ? "all-projects"
+            : currentCategory.toLowerCase().replace(/\s+/g, "-");
+        crumb.innerHTML = parent
+          ? `<button type="button" class="crumb-back" data-folder-back aria-label="Back to ${esc(categorySlug)}"><i class="bi bi-arrow-left"></i> ${esc(categorySlug)}</button><span class="crumb-separator">/</span><strong>${esc(parent.title)}</strong>`
+          : esc(categorySlug);
       }
-      const old = $("#projectFolderIntro"); if(old) old.remove();
-      if(parent){const intro=document.createElement("div");intro.className="folder-intro";intro.id="projectFolderIntro";intro.innerHTML=`<span class="mono"><i class="bi bi-folder2-open"></i> OPEN DIRECTORY / DATA ANALYTICS</span><h3>${esc(parent.title)}</h3><p>Select an activity below to see its specific analysis, screenshots and downloadable notebook where available.</p>`;grid.before(intro);}
+      const old = $("#projectFolderIntro");
+      if (old) old.remove();
+      if (parent) {
+        const intro = document.createElement("div");
+        intro.className = "folder-intro";
+        intro.id = "projectFolderIntro";
+        intro.innerHTML = `<span class="mono"><i class="bi bi-folder2-open"></i> OPEN DIRECTORY / DATA ANALYTICS</span><h3>${esc(parent.title)}</h3><p>Select an activity below to see its specific analysis, screenshots and downloadable notebook where available.</p>`;
+        grid.before(intro);
+      }
     }
     draw();
-    filters.addEventListener("click",e=>{
-      const btn=e.target.closest("[data-category]");if(!btn)return;
-      currentCategory=btn.dataset.category;currentFolder=null;
-      filters.querySelectorAll("[data-category]").forEach(b=>{const on=b===btn;b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on));});
+    filters.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-category]");
+      if (!btn) return;
+      currentCategory = btn.dataset.category;
+      currentFolder = null;
+      filters.querySelectorAll("[data-category]").forEach((b) => {
+        const on = b === btn;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", String(on));
+      });
       draw();
     });
-    crumb?.addEventListener("click",e=>{if(e.target.closest("[data-folder-back]")){currentFolder=null;draw();grid.scrollIntoView({block:"nearest",behavior:reduce.matches?"instant":"smooth"});}});
-    grid.addEventListener("click",e=>{
-      const folder=e.target.closest("[data-folder]");
-      if(folder){currentFolder=folder.dataset.folder;draw();return;}
-      const card=e.target.closest("[data-project]");if(card)openProject(card.dataset.project,card);
+    crumb?.addEventListener("click", (e) => {
+      if (e.target.closest("[data-folder-back]")) {
+        currentFolder = null;
+        draw();
+        grid.scrollIntoView({
+          block: "nearest",
+          behavior: reduce.matches ? "instant" : "smooth",
+        });
+      }
+    });
+    grid.addEventListener("click", (e) => {
+      const folder = e.target.closest("[data-folder]");
+      if (folder) {
+        currentFolder = folder.dataset.folder;
+        draw();
+        return;
+      }
+      const card = e.target.closest("[data-project]");
+      if (card) openProject(card.dataset.project, card);
     });
   }
   function openProject(id, trigger) {
@@ -625,6 +674,228 @@
         .join("");
     }
   }
+
+  /* ==========================================
+   CERTIFICATIONS - CONTINUOUS CAROUSEL
+========================================== */
+
+  function certifications() {
+    const viewer = $("#certificateViewer");
+    const viewport = $("#certificateViewport");
+    const track = $("#certificateTrack");
+    const slider = $("#certificateSlider");
+    const expandBtn = $("#certificateExpand");
+
+    const lightbox = $("#certificateLightbox");
+    const fullImage = $("#certificateFullImage");
+    const fullTitle = $("#certificateFullTitle");
+    const fullIssuer = $("#certificateFullIssuer");
+    const closeBtn = $("#certificateClose");
+
+    const certs = D.certifications || [];
+
+    if (!viewer || !track || !certs.length) return;
+
+    const buildCards = (duplicate = false) => {
+      return certs
+        .map(
+          (cert, index) => `
+      <button
+        type="button"
+        class="certificate-card"
+        data-cert="${index}"
+        ${duplicate ? 'tabindex="-1"' : ""}
+        aria-label="View ${esc(cert.title)}"
+      >
+        <div class="certificate-image">
+          <img
+            src="${esc(asset(cert.image))}"
+            alt="${esc(cert.title)}"
+            loading="lazy"
+            draggable="false"
+          >
+          <span class="certificate-overlay">
+            <i class="bi bi-zoom-in"></i>
+          </span>
+        </div>
+
+        <div class="certificate-details">
+          <span class="mono certificate-type">
+            ${esc(cert.type)}
+          </span>
+          <h3>${esc(cert.title)}</h3>
+          <p>${esc(cert.issuer)}</p>
+        </div>
+      </button>
+    `,
+        )
+        .join("");
+    };
+
+    track.innerHTML = `
+    <div class="certificate-set">
+      ${buildCards()}
+    </div>
+    <div class="certificate-set" aria-hidden="true">
+      ${buildCards(true)}
+    </div>
+  `;
+
+    const firstSet = track.querySelector(".certificate-set");
+
+    let offset = 0;
+    let lastTime = 0;
+    let frame = null;
+    let dragging = false;
+    let expanded = false;
+    let visible = true;
+    let cycleWidth = 1;
+    let lastFocused = null;
+
+    const speed = 36; // Pixels per second
+
+    function measure() {
+      const gap = parseFloat(getComputedStyle(track).gap) || 0;
+      cycleWidth = firstSet.getBoundingClientRect().width + gap;
+      cycleWidth = Math.max(1, cycleWidth);
+      offset = offset % cycleWidth;
+    }
+
+    function draw() {
+      track.style.transform = `translate3d(${-offset}px, 0, 0)`;
+
+      if (!dragging) {
+        slider.value = Math.round((offset / cycleWidth) * 1000);
+      }
+    }
+
+    function animate(time) {
+      if (!lastTime) lastTime = time;
+
+      const delta = Math.min((time - lastTime) / 1000, 0.05);
+      lastTime = time;
+
+      if (!dragging && !expanded && visible && !reduce.matches) {
+        offset = (offset + speed * delta) % cycleWidth;
+        draw();
+      }
+
+      frame = requestAnimationFrame(animate);
+    }
+
+    function setDragging(value) {
+      dragging = value;
+      lastTime = 0;
+    }
+
+    // Dragging the slider pauses movement
+    slider.addEventListener("pointerdown", () => {
+      setDragging(true);
+    });
+
+    slider.addEventListener("input", () => {
+      setDragging(true);
+
+      offset = (Number(slider.value) / 1000) * cycleWidth;
+
+      draw();
+    });
+
+    const stopDragging = () => {
+      setDragging(false);
+    };
+
+    window.addEventListener("pointerup", stopDragging);
+    window.addEventListener("pointercancel", stopDragging);
+    slider.addEventListener("change", stopDragging);
+    slider.addEventListener("blur", stopDragging);
+
+    // Maximize / minimize all certificates
+    expandBtn.addEventListener("click", () => {
+      expanded = !expanded;
+
+      viewer.classList.toggle("is-expanded", expanded);
+
+      expandBtn.setAttribute("aria-expanded", String(expanded));
+
+      expandBtn.innerHTML = expanded
+        ? '<i class="bi bi-arrows-angle-contract"></i><span>Minimize</span>'
+        : '<i class="bi bi-arrows-fullscreen"></i><span>Maximize</span>';
+
+      if (expanded) {
+        track.style.transform = "none";
+      } else {
+        measure();
+        draw();
+        lastTime = 0;
+      }
+    });
+
+    // Open full-screen certificate preview
+    track.addEventListener("click", (event) => {
+      const card = event.target.closest("[data-cert]");
+      if (!card || !lightbox) return;
+
+      const cert = certs[Number(card.dataset.cert)];
+      if (!cert) return;
+
+      lastFocused = document.activeElement;
+
+      fullImage.src = asset(cert.image);
+      fullImage.alt = cert.title;
+      fullTitle.textContent = cert.title;
+      fullIssuer.textContent = cert.issuer;
+
+      if (!lightbox.open) {
+        lightbox.showModal();
+      }
+    });
+
+    function closePreview() {
+      if (lightbox.open) lightbox.close();
+      lastFocused?.focus?.();
+    }
+
+    closeBtn.addEventListener("click", closePreview);
+
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox) closePreview();
+    });
+
+    // Pause rendering work when section is offscreen
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          visible = entries[0].isIntersecting;
+          lastTime = 0;
+        },
+        { threshold: 0 },
+      );
+
+      observer.observe(viewer);
+    }
+
+    // Recalculate after resizing and image loading
+    const resizeObserver = new ResizeObserver(() => {
+      if (!expanded) {
+        measure();
+        draw();
+      }
+    });
+
+    resizeObserver.observe(firstSet);
+
+    window.addEventListener("resize", () => {
+      if (!expanded) {
+        measure();
+        draw();
+      }
+    });
+
+    measure();
+    draw();
+    frame = requestAnimationFrame(animate);
+  }
   function contact() {
     const url =
       "mailto:" +
@@ -721,7 +992,13 @@
     const wrap = $("#caseContent");
     if (!wrap) return;
     wrap.innerHTML = `<div class="case-hero"><p class="eyebrow mono">${esc(p.category)} / ${esc(p.date)} / ${esc(p.status)}</p><h1>${esc(p.title)}</h1><p>${esc(p.tagline)}</p><img src="${asset(p.thumbnail)}" alt="${esc(p.title)} preview"></div><div class="case-grid"><div><h2>Overview</h2><p>${esc(p.summary)}</p></div><div><h2>The challenge</h2><p>${esc(p.problem)}</p></div><div><h2>The solution</h2><p>${esc(p.solution)}</p></div><div><h2>My contribution</h2><p>${esc(p.role)}</p></div><div><h2>Results & progress</h2><p>${esc(p.results)}</p></div><div><h2>Tech stack</h2><div class="tag-list">${p.technologies.map((x) => `<span class="tag">${esc(x)}</span>`).join("")}</div></div></div><h2 class="case-gallery-heading">Project gallery</h2><div class="case-gallery">${(p.gallery || []).map((src) => `<button data-image="${esc(src)}" aria-label="Enlarge screenshot"><img loading="lazy" src="${asset(src)}" alt="${esc(p.title)} gallery screenshot"></button>`).join("")}</div><div class="case-resource-links">${p.source ? `<a class="button button-primary" href="${asset(p.source)}" download>Download Python notebook ↓</a>` : ""}${p.dataset ? `<a class="button button-ghost" href="${asset(p.dataset)}" download>Download dataset CSV ↓</a>` : ""}</div>${p.placeholderNotes ? `<p class="modal-note">Content note: ${esc(p.placeholderNotes)}</p>` : ""}`;
-    const list = (D.activities || []).some(a=>a.id===p.id) ? (D.activities || []).filter(a=>D.projects.find(pr=>pr.id==="analytics")?.children?.includes(a.id)) : sortedProjects(),
+    const list = (D.activities || []).some((a) => a.id === p.id)
+        ? (D.activities || []).filter((a) =>
+            D.projects
+              .find((pr) => pr.id === "analytics")
+              ?.children?.includes(a.id),
+          )
+        : sortedProjects(),
       idx = list.findIndex((x) => x.id === p.id),
       prev = list[(idx - 1 + list.length) % list.length],
       next = list[(idx + 1) % list.length];
@@ -748,6 +1025,7 @@
     hero();
     particles();
     about();
+    certifications();
     skills();
     projects();
     timeline();
@@ -758,7 +1036,7 @@
   if (document.readyState === "loading")
     document.addEventListener("DOMContentLoaded", init);
   else init();
-})()
+})();
 document.addEventListener("DOMContentLoaded", () => {
   const copyrightYear = document.getElementById("copyright-year");
 
@@ -766,5 +1044,3 @@ document.addEventListener("DOMContentLoaded", () => {
     copyrightYear.textContent = new Date().getFullYear();
   }
 });
-
-;

@@ -79,6 +79,70 @@ window.PORTFOLIO = {
     { src: "images/personal/personal-04.webp", alt: "Justine personal photo" },
     { src: "images/personal/personal-01.jpg", alt: "Justine personal photo" },
   ],
+
+  certifications: [
+    {
+      id: "ai-ready-asean",
+      title: "AI Ready ASEAN - Hour of Code",
+      issuer: "ASEAN Foundation",
+      date: "",
+      type: "Certificate of Completion",
+      image: "images/certifications/AI READY ASEAN.png",
+      description:
+        "Successfully completed the AI Ready ASEAN Hour of Code training, supported by Google.org.",
+    },
+    {
+      id: "ai-for-oceans",
+      title: "AI for Oceans - Hour of Code",
+      issuer: "Code.org",
+      date: "",
+      type: "Certificate of Completion",
+      image: "images/certifications/Herrera_Hour.of.Code.Certificate.jpg",
+      description:
+        "Completed the AI for Oceans Hour of Code, demonstrating an understanding of basic computer science concepts.",
+    },
+    {
+      id: "general-virtual-assistant",
+      title: "General Virtual Assistant Training",
+      issuer: "EZACC Training Center",
+      date: "August 13, 2022",
+      type: "Training Certificate",
+      image: "images/certifications/JUSTINE P. HERRERA.jpg",
+      description:
+        "Completed an 18-hour General Virtual Assistant training program covering professional virtual assistance fundamentals.",
+    },
+    {
+      id: "cisco-it-essentials",
+      title: "IT Essentials",
+      issuer: "Cisco Networking Academy",
+      date: "",
+      type: "Verified Digital Badge",
+      image: "images/certifications/Screenshot 2022-06-20 080913.jpg",
+      description:
+        "Earned the IT Essentials verified digital badge through Cisco Networking Academy.",
+    },
+    {
+      id: "basic-web-development",
+      title: "Basic Web Development using HTML, CSS and JavaScript",
+      issuer: "Interactive Virtual Training",
+      date: "May 2022",
+      type: "Certificate of Completion",
+      image: "images/certifications/Screenshot 2022-12-29 181630.jpg",
+      description:
+        "Completed 12 hours of interactive web development training covering HTML, CSS, and JavaScript.",
+    },
+    {
+      id: "vpaa-lister",
+      title: "VPAA Lister",
+      issuer: "Technological Institute of the Philippines - Manila",
+      date: "AY 2022-2023",
+      type: "Academic Recognition",
+      image: "images/certifications/Screenshot 2023-09-05 145600.jpg",
+      description:
+        "Recognized as a VPAA Lister for the second semester of academic year 2022-2023.",
+    },
+  ],
+
   skills: [
     {
       name: "Python",
