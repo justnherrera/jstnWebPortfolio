@@ -82,6 +82,28 @@ window.PORTFOLIO = {
 
   certifications: [
     {
+      id: "cms1500-medical-billing",
+      title: "CMS-1500 Medical Billing",
+      issuer: "CMS.GOV - Centers for Mediare and Medicaid Services",
+      date: "December 14, 2026",
+      type: "Certificate of Completion",
+      image:
+        "images/certifications/Herrera CMS1500 Billing Cert 12.14.2026.png",
+      description:
+        "Completed training covering the CMS-1500 professional medical claim form, including essential medical billing concepts and claim documentation.",
+    },
+    {
+      id: "cms1450-medical-billing",
+      title: "CMS-1450 (UB-04) Medical Billing",
+      issuer: "CMS.GOV - Centers for Mediare and Medicaid Services",
+      date: "December 14, 2026",
+      type: "Certificate of Completion",
+      image:
+        "images/certifications/Herrera CMS1450 Billing Cert 12.14.2026.png",
+      description:
+        "Completed training covering the CMS-1450 (UB-04) institutional medical claim form, including foundational billing procedures and claim documentation.",
+    },
+    {
       id: "ai-ready-asean",
       title: "AI Ready ASEAN - Hour of Code",
       issuer: "ASEAN Foundation",
